@@ -1,0 +1,21 @@
+# Lista blanca: el repo vive en $HOME, así que se ignora todo salvo el proyecto
+/*
+!/.gitignore
+!/README.md
+!/requirements.txt
+!/Makefile
+!/run.py
+!/src/
+!/data/
+!/output/
+!/docs/
+
+__pycache__/
+*.pyc
+
+# Ficheros SEPE mensuales (168 .xls, ~265 MB): se regeneran con src/01_download.py
+/data/raw/sepe_demandantes/
+
+# CSV limpios (~70 MB, el mayor de 30 MB): se versionan solo los .parquet equivalentes;
+# los CSV se regeneran con `make all`
+/data/clean/*.csv
