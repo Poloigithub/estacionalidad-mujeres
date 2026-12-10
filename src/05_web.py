@@ -173,6 +173,65 @@ def sepe_sectores() -> list:
     } for _, f in s.iterrows()]
 
 
+def miniatura() -> None:
+    """Imagen 1200×630 para compartir el enlace (og:image / twitter:image)."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib import font_manager
+
+    familias = {f.name for f in font_manager.fontManager.ttflist}
+    fuente = next((f for f in ["Inter", "Arial", "Helvetica Neue"] if f in familias), "DejaVu Sans")
+    plt.rcParams.update({"font.family": fuente})
+    FONDO, TEXTO, TEXTO2, LINEA = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e2dc"
+    MUJ, HOM, VERANO = "#7b3294", "#1f78b4", "#fbe9e1"
+
+    df = lee("p1_serie_mensual_ccaa.csv")
+    es = df[df["ccaa"] == "España"].sort_values("fecha").reset_index(drop=True)
+    x = range(len(es))
+    m = es["cuota_mujeres_pct"]
+
+    fig = plt.figure(figsize=(12, 6.3), dpi=100, facecolor=FONDO)
+    fig.text(0.05, 0.895, "AFILIACIÓN ASALARIADA A LA SEGURIDAD SOCIAL · ESPAÑA · 2012–2025",
+             fontsize=13, color=MUJ, weight="bold")
+    fig.text(0.05, 0.855, "¿Por qué cada verano baja la cuota\nde mujeres en el empleo asalariado?",
+             fontsize=33, color=TEXTO, weight="bold", va="top", linespacing=1.15)
+
+    cifras = [("49,20 %", "mujeres en 2025", MUJ), ("−0,65 pp", "caída media cada verano", TEXTO),
+              ("−110.825", "mujeres salen de Educación\nentre junio y agosto", MUJ)]
+    for i, (num, etq, col) in enumerate(cifras):
+        y = 0.56 - i * 0.165
+        fig.text(0.05, y, num, fontsize=31, color=col, weight="bold", va="top")
+        fig.text(0.05, y - 0.075, etq, fontsize=13, color=TEXTO2, va="top", linespacing=1.2)
+
+    ax = fig.add_axes([0.40, 0.13, 0.49, 0.44], facecolor=FONDO)
+    for i, f in enumerate(es["fecha"]):
+        if f.endswith("-07"):
+            ax.axvspan(i - 0.5, i + 1.5, color=VERANO, lw=0)
+    ax.axhline(50, color=TEXTO, lw=1.1, ls=(0, (4, 3)), alpha=0.6)
+    ax.plot(x, 100 - m, color=HOM, lw=2.4)
+    ax.plot(x, m, color=MUJ, lw=2.4)
+    ax.text(len(es) + 1, (100 - m).iloc[-1], "Hombres", color=HOM, fontsize=14, weight="bold", va="center")
+    ax.text(len(es) + 1, m.iloc[-1], "Mujeres", color=MUJ, fontsize=14, weight="bold", va="center")
+    ax.text(len(es) + 1, 50, "Paridad", color=TEXTO2, fontsize=12, va="center")
+    ax.set_xlim(-1, len(es) - 1)
+    ax.set_ylim(47.8, 52.2)
+    anos = [i for i, f in enumerate(es["fecha"]) if f.endswith("-01") and int(f[:4]) % 2 == 0]
+    ax.set_xticks(anos, [es["fecha"][i][:4] for i in anos])
+    ax.set_yticks([48, 49, 50, 51, 52], ["48 %", "49 %", "50 %", "51 %", "52 %"])
+    ax.tick_params(colors=TEXTO2, labelsize=12, length=0)
+    ax.grid(axis="y", color=LINEA, lw=1)
+    for s in ax.spines.values():
+        s.set_visible(False)
+    fig.text(0.40, 0.62, "Cuota de mujeres y de hombres (%) · franjas: julio y agosto",
+             fontsize=12.5, color=TEXTO2)
+    fig.text(0.05, 0.045, "poloigithub.github.io/estacionalidad-mujeres  ·  @poloi",
+             fontsize=12, color=TEXTO2)
+    fig.savefig(DOCS / "miniatura.png", facecolor=FONDO)
+    plt.close(fig)
+    print("docs/miniatura.png escrito")
+
+
 def main() -> None:
     DOCS.mkdir(exist_ok=True)
     datos = {
@@ -195,6 +254,7 @@ def main() -> None:
         json.dumps(datos, ensure_ascii=False, separators=(",", ":")) + ";\n"
     (DOCS / "datos.js").write_text(js, encoding="utf-8")
     print(f"docs/datos.js escrito ({len(js) / 1024:.0f} KB)")
+    miniatura()
 
 
 if __name__ == "__main__":

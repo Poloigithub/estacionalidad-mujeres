@@ -125,17 +125,25 @@
   }
 
   /* 4. Sectores */
+  let unidadPares = "pct";
   function gPares() {
     const c = col();
-    const filas = [...D.secJunAgo].filter((s) => s.cod !== "U").sort((a, b) => a.pm - b.pm).map((s) => ({
-      etq: `${corto(s.nombre)} (${fmt(s.fem, 0)} %)`, a: s.pm, b: s.ph, destacada: s.cod === "P",
+    const abs = unidadPares === "abs";
+    const km = abs ? "am" : "pm", kh = abs ? "ah" : "ph";
+    const filas = [...D.secJunAgo].filter((s) => s.cod !== "U").sort((a, b) => a[km] - b[km]).map((s) => ({
+      etq: `${corto(s.nombre)} (${fmt(s.fem, 0)} %)`, a: s[km], b: s[kh], destacada: s.cod === "P",
       tip: `<b>${s.nombre}</b><br>Mujeres en el sector: ${fmt(s.fem, 1)} %<br><i style="background:${c.m}"></i>Mujeres: ${fmtN(s.am, true)} (${fmt(s.pm, 2, true)} %)<br><i style="background:${c.h}"></i>Hombres: ${fmtN(s.ah, true)} (${fmt(s.ph, 2, true)} %)`,
     }));
-    G.pares($("#g-pares"), filas, {
-      nombres: ["Mujeres", "Hombres"], colores: [c.m, c.h], unidad: " %", dec: 1, etqAncho: 260, fila: 32,
-      etiqueta: "Variación de junio a agosto por sexo y sector",
-    });
+    $("#tit-pares").textContent = `Variación de la afiliación de junio a agosto, por sexo y sector (${abs ? "personas" : "%"})`;
+    G.pares($("#g-pares"), filas, abs
+      ? { nombres: ["Mujeres", "Hombres"], colores: [c.m, c.h], dec: 0, fila: 32,
+          fmtEje: (v) => (v === 0 ? "0" : fmt(v / 1000, 0, true) + " mil"),
+          etiqueta: "Variación de junio a agosto por sexo y sector, en personas" }
+      : { nombres: ["Mujeres", "Hombres"], colores: [c.m, c.h], unidad: " %", dec: 1, fila: 32,
+          etiqueta: "Variación de junio a agosto por sexo y sector, en porcentaje" });
   }
+  interruptor("#b-pares", (d) => { unidadPares = d.u; gPares(); });
+
   let nivelAport = "sec";
   function gAport() {
     const c = col();
@@ -149,24 +157,8 @@
   }
   interruptor("#b-aport", (d) => { nivelAport = d.n; gAport(); });
 
-  /* 5. Descomposición */
-  function gDesc() {
-    const c = col();
-    const d = D.descJunAgo;
-    G.columnas($("#g-desc"), {
-      x: d.map((f) => String(f.ano)),
-      series: [
-        { nombre: "Efecto composición", valores: d.map((f) => f.comp), color: c.neutro },
-        { nombre: "Efecto intrasectorial", valores: d.map((f) => f.intra), color: c.m },
-      ],
-      total: { nombre: "Brecha total", valores: d.map((f) => f.brecha) },
-      apilado: true, unidad: " pp", alto: 280,
-      etqX: (a, i) => (i % 2 === 0 || window.innerWidth > 600 ? "’" + a.slice(2) : ""),
-      etiqueta: "Descomposición de la brecha de verano por año",
-    });
-  }
 
-  /* 6. Septiembre */
+  /* 5. Septiembre */
   function gSept() {
     const c = col();
     G.columnas($("#g-sept"), {
@@ -181,7 +173,7 @@
     });
   }
 
-  /* 7. Reforma */
+  /* 6. Reforma */
   let sexoContrato = "Mujeres";
   function gContrato() {
     const c = col();
@@ -230,7 +222,7 @@
     });
   }
 
-  /* 8. SEPE */
+  /* 7. SEPE */
   let sexoSepe = "Mujeres";
   function gSepe() {
     const c = col();
@@ -273,7 +265,7 @@
   marcarActiva();
 
   function todo() {
-    gEspana(); gRanking(); gCcaa(); gPares(); gAport(); gDesc(); gSept();
+    gEspana(); gRanking(); gCcaa(); gPares(); gAport(); gSept();
     gContrato(); gPrePost(); gBajas(); gSepe(); gSepeSec();
   }
   tRanking(); tCalor(); todo();
@@ -283,5 +275,4 @@
     ancho = window.innerWidth;
     clearTimeout(t); t = setTimeout(todo, 150);
   });
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { tCalor(); todo(); });
 })();

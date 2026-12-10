@@ -1,4 +1,4 @@
-/* Estilos de la web. Diseño editorial compartido con consulta-llengua (modo claro y oscuro). */
+/* Estilos de la web. Diseño editorial compartido con consulta-llengua (solo tema claro). */
 :root {
   color-scheme: light;
   --fondo: #fcfcfb;
@@ -14,24 +14,6 @@
   --neutro: #8a8984;   /* España / referencia */
   --verano: rgba(235, 104, 52, 0.09);
   --aviso: #a3471f;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --fondo: #1a1a19;
-    --fondo-2: #242422;
-    --texto: #f0efec;
-    --texto-2: #c3c2b7;
-    --linea: #3a3936;
-    --acento: #c28ad6;
-    --mujeres: #c28ad6;
-    --hombres: #4f9fdc;
-    --serie-3: #2fc08c;
-    --serie-4: #e8794b;
-    --neutro: #9d9c95;
-    --verano: rgba(232, 121, 75, 0.12);
-    --aviso: #f0a07c;
-  }
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 64px; }
