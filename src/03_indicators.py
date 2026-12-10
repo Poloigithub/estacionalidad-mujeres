@@ -639,10 +639,101 @@ def run_parte3() -> dict[str, pd.DataFrame]:
     }
 
 
+# ===========================================================================
+# PARTE 4: Educación pública frente a privada (oct-2013 a dic-2025)
+# ===========================================================================
+DIVISIONES_P4 = {
+    "85": "85. Educación",
+    "56": "56. Servicios de comidas y bebidas",
+    "88": "88. Servicios sociales sin alojamiento",
+    "93": "93. Act. deportivas, recreativas y de entretenimiento",
+    "86": "86. Actividades sanitarias",
+}
+
+
+def run_parte4() -> dict[str, pd.DataFrame]:
+    """Separa el empleo de cada división en público (tabla 14m09) y privado (Régimen General − público).
+
+    La tabla de empleo público no tiene desglose por sexo: lo público/privado se mide para ambos
+    sexos juntos. La enseñanza concertada es privada (el empleador es el titular del centro).
+    """
+    print("\n=== PARTE 4: Empleo público y privado por división (foco en 85. Educación) ===")
+    pub = pd.read_parquet(CLEAN_DIR / "afiliados_empleo_publico_cnae.parquet")
+    rg = pd.read_parquet(CLEAN_DIR / "afiliados_cnae_2dig.parquet")
+    rg = rg[rg["cnae_cod"].isin(DIVISIONES_P4)]
+    rg = rg.pivot_table(index=["fecha", "cnae_cod"], columns="sexo", values="afiliados", aggfunc="sum").reset_index()
+    rg = rg.rename(columns={"Mujeres": "mujeres_rg", "Hombres": "hombres_rg"})
+    rg["total_rg"] = rg["mujeres_rg"] + rg["hombres_rg"]
+
+    pw = pub[pub["cnae_cod"].isin(DIVISIONES_P4)].pivot_table(
+        index=["fecha", "cnae_cod"], columns="ambito", values="afiliados", aggfunc="sum").reset_index()
+    pw = pw.rename(columns={"Total": "publico", "Autonómico": "publico_autonomico",
+                            "Estatal": "publico_estatal", "Local": "publico_local"})
+    m = pw.merge(rg, on=["fecha", "cnae_cod"], how="inner")
+    m["privado"] = m["total_rg"] - m["publico"]
+    m["pct_publico"] = m["publico"] / m["total_rg"] * 100.0
+    m["cnae"] = m["cnae_cod"].map(DIVISIONES_P4)
+    m["ano"] = m["fecha"].str.slice(0, 4).astype(int)
+    m["mes"] = m["fecha"].str.slice(5, 7).astype(int)
+    if (m["privado"] < 0).any():
+        raise ValueError("[Parte 4] El empleo público supera al total del Régimen General en alguna división")
+    save_table(m.sort_values(["cnae_cod", "fecha"]), "p4_publica_privada_mensual.csv")
+
+    # Variación de verano (junio -> agosto) y septiembre (agosto -> septiembre), año a año, desde 2014.
+    cols = ["publico", "publico_autonomico", "publico_estatal", "publico_local", "privado",
+            "total_rg", "mujeres_rg", "hombres_rg"]
+    filas = []
+    for (cod, ano), g in m[m["ano"] >= 2014].groupby(["cnae_cod", "ano"]):
+        g = g.set_index("mes")
+        if not {6, 8, 9}.issubset(g.index):
+            continue
+        f = {"cnae_cod": cod, "cnae": DIVISIONES_P4[cod], "ano": ano,
+             "etapa": "2022-2025 (Post-reforma)" if ano >= 2022 else "2014-2021 (Pre-reforma)",
+             "pct_publico_jun": g.loc[6, "pct_publico"]}
+        for c in cols:
+            f[f"{c}_jun"] = g.loc[6, c]
+            f[f"d_jun_ago_{c}"] = g.loc[8, c] - g.loc[6, c]
+            f[f"pct_jun_ago_{c}"] = (g.loc[8, c] / g.loc[6, c] - 1) * 100.0 if g.loc[6, c] else np.nan
+            f[f"d_ago_sep_{c}"] = g.loc[9, c] - g.loc[8, c]
+        # Comprobación: público + privado = total del Régimen General.
+        err = abs(f["d_jun_ago_publico"] + f["d_jun_ago_privado"] - f["d_jun_ago_total_rg"])
+        if err > TOL * 1e6:
+            raise ValueError(f"[Parte 4] Descuadre público+privado en {cod} {ano}: {err}")
+        f["peso_publico_en_caida_pct"] = f["d_jun_ago_publico"] / f["d_jun_ago_total_rg"] * 100.0
+        filas.append(f)
+    anual = pd.DataFrame(filas)
+    save_table(anual, "p4_publica_privada_verano_anual.csv")
+
+    # Medias por periodo
+    def medias(df: pd.DataFrame, etiqueta: str) -> pd.DataFrame:
+        num = df.drop(columns=["cnae", "etapa", "ano"]).groupby("cnae_cod").mean().reset_index()
+        num["cnae"] = num["cnae_cod"].map(DIVISIONES_P4)
+        num["periodo"] = etiqueta
+        # Porcentajes recalculados sobre las medias (no media de porcentajes)
+        for c in cols:
+            num[f"pct_jun_ago_{c}"] = num[f"d_jun_ago_{c}"] / num[f"{c}_jun"] * 100.0
+        num["peso_publico_en_caida_pct"] = num["d_jun_ago_publico"] / num["d_jun_ago_total_rg"] * 100.0
+        return num
+
+    resumen = pd.concat([
+        medias(anual[(anual["ano"] >= 2014) & (anual["ano"] <= 2019)], "2014-2019"),
+        medias(anual[(anual["ano"] >= 2022)], "2022-2025"),
+        medias(anual, "2014-2025"),
+    ], ignore_index=True)
+    save_table(resumen, "p4_publica_privada_verano_medias.csv")
+
+    e = resumen[(resumen["cnae_cod"] == "85") & (resumen["periodo"] == "2022-2025")].iloc[0]
+    print(f"  85. Educación 2022-2025, junio→agosto: público {e['d_jun_ago_publico']:+,.0f} "
+          f"({e['pct_jun_ago_publico']:+.1f} %), privado {e['d_jun_ago_privado']:+,.0f} "
+          f"({e['pct_jun_ago_privado']:+.1f} %); peso público en la caída {e['peso_publico_en_caida_pct']:.1f} %")
+    return {"mensual": m, "anual": anual, "medias": resumen}
+
+
 def main() -> None:
     run_parte1()
     run_parte2()
     run_parte3()
+    run_parte4()
     print("\n=== Todos los indicadores y tablas intermedias generados en output/tablas/ ===")
 
 

@@ -6,6 +6,7 @@ Preguntas:
 1. ¿Cómo evoluciona la cuota de mujeres en España y en cada comunidad?
 2. ¿Qué trabajos explican la caída de verano? ¿Son feminizados? ¿Les pasa lo mismo a los hombres?
 3. ¿El fijo discontinuo ha cerrado el hueco del verano o sigue ahí con otro nombre?
+4. ¿La caída de Educación en verano es de la enseñanza pública o de la privada?
 
 **Resultados**: [`output/resumen.md`](output/resumen.md) · **Web interactiva**: <https://poloigithub.github.io/estacionalidad-mujeres/>
 
@@ -40,6 +41,7 @@ make all                       # o: .venv/bin/python run.py
 ## Fuentes
 
 - Seguridad Social, PXWeb: afiliados medios por sexo, CC.AA. y régimen; por sección y división CNAE-09 y régimen; Régimen General por tipo de contrato; bajas por causa; afiliados en ERTE.
+- Seguridad Social, PXWeb: afiliados medios de empleo público por CNAE-09 a 2 dígitos y ámbito (tabla 14m09, oct-2013 a dic-2025, sin sexo).
 - SEPE, Estadística de demandantes de empleo (tabla de demandantes no parados con relación laboral), 2012-01 a 2025-12.
 
 ## Definiciones y cautelas

@@ -69,6 +69,11 @@ SS_DATASETS = [
         "04e_afiliados_erte_contrato_sexo_abr22.csv",
         "https://w6.seg-social.es/PXWeb/sq/73298aad-5f5e-43db-a64e-4bd34ce1803d",
     ),
+    (
+        # 14m09: afiliados medios de EMPLEO PÚBLICO por CNAE-09 a 2 dígitos y ámbito (oct-2013 a dic-2025)
+        "05_afiliados_empleo_publico_cnae09_ambito.csv",
+        "https://w6.seg-social.es/PXWeb/sq/dc9d6033-e6e7-40de-8832-2ae3dbaa1fd9",
+    ),
 ]
 
 MESES_ES = {

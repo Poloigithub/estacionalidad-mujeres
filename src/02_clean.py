@@ -601,6 +601,48 @@ def build_unified_long(
     save_both(uni, "afiliados_largo_unificado")
 
 
+# ---------------------------------------------------------------------------
+# 5. Dataset 5: Empleo público por CNAE-09 a 2 dígitos y ámbito territorial
+# ---------------------------------------------------------------------------
+MESES_ES = {
+    "Enero": 1, "Febrero": 2, "Marzo": 3, "Abril": 4, "Mayo": 5, "Junio": 6, "Julio": 7,
+    "Agosto": 8, "Septiembre": 9, "Octubre": 10, "Noviembre": 11, "Diciembre": 12,
+}
+AMBITOS = {"00.Total": "Total", "AUTON MICO": "Autonómico", "AUTONÓMICO": "Autonómico",
+           "ESTATAL": "Estatal", "LOCAL": "Local"}
+
+
+def clean_dataset_5() -> pd.DataFrame:
+    """Afiliados medios del sector público (tabla 14m09 de PXWeb), sin desglose por sexo.
+
+    La serie empieza en octubre de 2013. El fichero llega con las vocales acentuadas
+    sustituidas por espacios ("AUTON MICO", "Educaci n"), así que se identifica cada
+    actividad por su código de 2 dígitos.
+    """
+    print("\n=== Limpiando Dataset 5 (empleo público por CNAE-09 a 2 dígitos y ámbito) ===")
+    raw = pd.read_csv(RAW_DIR / "05_afiliados_empleo_publico_cnae09_ambito.csv", sep=";", skiprows=2, encoding="cp1252")
+    partes = raw["Fecha"].str.strip().str.rsplit(" ", n=1, expand=True)
+    raw["fecha"] = partes[1] + "-" + partes[0].map(MESES_ES).map("{:02d}".format)
+    raw = raw[raw["fecha"] <= END_YM_CNAE09].copy()
+    act = raw["Actividad Economica"].str.strip()
+    raw["cnae_cod"] = act.str[:2].where(~act.str.startswith("00"), "TOTAL")
+    raw["seccion_cnae"] = raw["cnae_cod"].map(lambda c: "TOTAL" if c == "TOTAL" else division_to_section(c))
+    cols = [c for c in raw.columns if c.strip() in AMBITOS]
+    df = raw.melt(id_vars=["fecha", "seccion_cnae", "cnae_cod"], value_vars=cols, var_name="ambito", value_name="afiliados")
+    df["ambito"] = df["ambito"].str.strip().map(AMBITOS)
+    df = df.sort_values(["fecha", "cnae_cod", "ambito"]).reset_index(drop=True)
+
+    # Cuadre: la suma de los tres ámbitos debe igualar el total en cada fecha y actividad.
+    w = df.pivot_table(index=["fecha", "cnae_cod"], columns="ambito", values="afiliados", aggfunc="sum")
+    err = (w["Total"] - w[["Autonómico", "Estatal", "Local"]].sum(axis=1)).abs().max()
+    if err > 1:
+        raise ValueError(f"[Dataset 5] Los ámbitos no suman el total (error máximo {err:.2f})")
+    assert_complete_months(df, "Dataset 5", start="2013-10")
+    print(f"  [OK cuadre ámbitos] error máximo {err:.4f} afiliados")
+    save_both(df, "afiliados_empleo_publico_cnae")
+    return df
+
+
 def main() -> None:
     df1 = clean_dataset_1()
     df2 = clean_dataset_2()
@@ -608,6 +650,7 @@ def main() -> None:
     df4a = clean_dataset_4a()
     df4b = clean_dataset_4b()
     clean_dataset_4c()
+    clean_dataset_5()
     clean_aux_ss()
     clean_sepe_demandantes()
     build_unified_long(df1, df2, df3, df4a, df4b)

@@ -135,3 +135,4 @@ table.calor tr.espana td:first-child { font-weight: 700; }
 }
 .tooltip i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; }
 footer { margin-top: 60px; font-size: 13px; color: var(--texto-2); }
+table.datos td .nota { display: block; white-space: nowrap; margin: 0; font-size: 12px; }

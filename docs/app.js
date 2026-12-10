@@ -158,7 +158,48 @@
   interruptor("#b-aport", (d) => { nivelAport = d.n; gAport(); });
 
 
-  /* 5. Septiembre */
+  /* 5. Pública o privada */
+  const miles = (v) => (v === 0 ? "0" : fmt(v / 1000, 0, true) + " mil");
+  function gPubPriv() {
+    const c = col();
+    const p = D.publicaPrivada;
+    G.lineas($("#g-pubpriv"), {
+      x: p.fechas,
+      series: [
+        { nombre: "Privada y concertada", valores: p.privado, color: c.m, grosor: 2 },
+        { nombre: "Pública", valores: p.publico, color: c.h, grosor: 2 },
+      ],
+      fmtTip: (v) => fmtN(v), fmtEje: (v) => (v === 0 ? "0" : fmt(v / 1000, 0) + " mil"), alto: 300,
+      etiqueta: "Afiliación en Educación pública y privada",
+    });
+  }
+  function gPubPrivAnual() {
+    const c = col();
+    const a = D.publicaPrivada.anual;
+    G.columnas($("#g-pubpriv-anual"), {
+      x: a.map((f) => String(f.ano)),
+      series: [
+        { nombre: "Privada y concertada", valores: a.map((f) => f.priv), color: c.m },
+        { nombre: "Pública", valores: a.map((f) => f.pub), color: c.h },
+      ],
+      alto: 260, fmtEje: miles, resaltar: (x) => +x >= 2022,
+      etqX: (x, i) => (i % 2 === 0 || window.innerWidth > 600 ? "’" + x.slice(2) : ""),
+      etiqueta: "Variación de junio a agosto en Educación pública y privada",
+    });
+    // Tooltip más completo con porcentajes
+    $("#g-pubpriv-anual").querySelectorAll("g.barra").forEach((g, i) => {
+      const f = a[i];
+      G.bindTip(g, `<b>Verano ${f.ano}</b><br><i style="background:${c.m}"></i>Privada: ${fmtN(f.priv, true)} (${fmt(f.ppriv, 1, true)} %)<br><i style="background:${c.h}"></i>Pública: ${fmtN(f.pub, true)} (${fmt(f.ppub, 1, true)} %)<br>Peso de la pública en junio: ${fmt(f.cuota, 1)} %`);
+    });
+  }
+  function tPubPriv() {
+    const filas = D.publicaPrivada.divisiones;
+    $("#t-pubpriv").innerHTML = `<thead><tr><th>División</th><th>% público</th><th>Pública jun→ago</th><th>Privada jun→ago</th></tr></thead><tbody>` +
+      filas.map((f) => `<tr><td>${f.nombre}</td><td>${fmt(f.cuota, 1)}</td><td>${fmtN(f.pub, true)} <span class="nota">(${fmt(f.ppub, 1, true)} %)</span></td><td>${fmtN(f.priv, true)} <span class="nota">(${fmt(f.ppriv, 1, true)} %)</span></td></tr>`).join("") +
+      "</tbody>";
+  }
+
+  /* 6. Septiembre */
   function gSept() {
     const c = col();
     G.columnas($("#g-sept"), {
@@ -173,7 +214,7 @@
     });
   }
 
-  /* 6. Reforma */
+  /* 7. Reforma */
   let sexoContrato = "Mujeres";
   function gContrato() {
     const c = col();
@@ -222,7 +263,7 @@
     });
   }
 
-  /* 7. SEPE */
+  /* 8. SEPE */
   let sexoSepe = "Mujeres";
   function gSepe() {
     const c = col();
@@ -265,10 +306,10 @@
   marcarActiva();
 
   function todo() {
-    gEspana(); gRanking(); gCcaa(); gPares(); gAport(); gSept();
+    gEspana(); gRanking(); gCcaa(); gPares(); gAport(); gPubPriv(); gPubPrivAnual(); gSept();
     gContrato(); gPrePost(); gBajas(); gSepe(); gSepeSec();
   }
-  tRanking(); tCalor(); todo();
+  tRanking(); tCalor(); tPubPriv(); todo();
   let ancho = window.innerWidth, t;
   window.addEventListener("resize", () => {
     if (window.innerWidth === ancho) return;

@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://poloigithub.github.io/estacionalidad-mujeres/miniatura.png">
 <meta name="twitter:image:alt" content="Cuota de mujeres y de hombres en la afiliación asalariada en España, 2012–2025, con la caída de cada verano.">
 <meta name="author" content="@poloi">
-<link rel="stylesheet" href="estilos.css?v=20261210c">
+<link rel="stylesheet" href="estilos.css?v=20261210d">
 </head>
 <body>
 <nav class="indice" aria-label="Secciones">
@@ -31,9 +31,10 @@
   <a href="#ccaa">2. Comunidades</a>
   <a href="#amplitud">3. Mapa del verano</a>
   <a href="#sectores">4. Qué trabajos</a>
-  <a href="#septiembre">5. Septiembre</a>
-  <a href="#reforma">6. Fijo discontinuo</a>
-  <a href="#sepe">7. Espejo en el SEPE</a>
+  <a href="#publica">5. Pública o privada</a>
+  <a href="#septiembre">6. Septiembre</a>
+  <a href="#reforma">7. Fijo discontinuo</a>
+  <a href="#sepe">8. Espejo en el SEPE</a>
   <a href="#metodo">Metodología</a>
 </nav>
 <main>
@@ -44,6 +45,7 @@
   <li><b>Un diente de sierra que se repite los 14 veranos.</b> La cuota de mujeres llega al <b>49,20 %</b> de media en 2025 (+0,52 puntos desde 2012), pero todos los años cae de golpe en julio y marca su mínimo en agosto: <b>−0,65 puntos</b> de media en España y −0,88 en Cataluña.</li>
   <li><b>El norte supera la paridad; Murcia y Castilla-La Mancha quedan lejos.</b> Asturias, Galicia, La Rioja, Cantabria, Castilla y León (y Melilla) pasan del 50 %; la Región de Murcia (45,7 %) y Castilla-La Mancha (46,6 %) son las de menor presencia femenina. Baleares apenas nota el verano (0,28 puntos): el turismo compensa el cierre del curso.</li>
   <li><b>Es el calendario escolar.</b> Entre junio y agosto, en el Régimen General las mujeres pierden de media <b>69.060 afiliaciones (−0,97 %)</b> mientras los hombres <b>ganan 34.747 (+0,48 %)</b>. Solo Educación resta 110.825 mujeres cada verano y explica el 69 % de la caída de la cuota; le siguen los comedores escolares (dentro de «Servicios de comidas y bebidas»), la Administración Pública, el personal auxiliar y el ocio infantil.</li>
+  <li><b>Dos tercios del hueco de Educación están en la privada.</b> Entre junio y agosto de 2022–2025 la enseñanza privada y concertada pierde <b>125.970 afiliaciones (−21,5 %)</b> y la pública <b>60.536 (−10,7 %)</b>, aunque cada una tiene la mitad del empleo. Los comedores escolares, el ocio infantil y los servicios sociales que siguen el curso son casi por completo privados.</li>
   <li><b>El fijo discontinuo no ha cerrado el hueco: lo ha cambiado de nombre.</b> Desde 2022, cada verano salen de alta <b>140.972 mujeres fijas discontinuas</b> (frente a 91.712 antes de la reforma), y las bajas por <i>pase a inactividad de fijos discontinuos</i> se multiplican por cinco (de 13.999 en 2019 a 70.505 en 2025). La caída relativa de las mujeres asalariadas en verano es ahora mayor: −1,66 % frente a −1,19 % en 2012–2019.</li>
   <li><b>Y reaparecen en el SEPE.</b> En los veranos de 2022–2025 las mujeres demandantes «con relación laboral» suben de media en 69.297 y bajan de golpe en septiembre, cuando se reactiva el llamamiento escolar: Educación, comedores y servicios auxiliares concentran ese salto.</li>
 </ul>
@@ -136,8 +138,34 @@
 </section>
 
 
+<section id="publica">
+<h2><span class="num">5.</span>Educación: el hueco es sobre todo privado</h2>
+<p class="entradilla">Afiliación a la Seguridad Social en Educación (CNAE 85) separada en empleo público y privado, octubre de 2013 a diciembre de 2025.</p>
+<p>La Seguridad Social publica cada mes cuántas personas afiliadas trabajan para una administración pública en cada actividad. Restándolas del total de Educación queda el empleo privado, que incluye la <b>concertada</b> (su empleador es el titular del centro, aunque la Administración pague las nóminas), las escuelas infantiles privadas, las academias y las empresas de servicios educativos.</p>
+<p>Las dos redes tienen hoy un tamaño parecido, pero el verano las trata de forma muy distinta. En 2022–2025, de junio a agosto, la <b>privada pierde 125.970 afiliaciones (−21,5 %)</b> y la <b>pública 60.536 (−10,7 %)</b>: la privada concentra dos tercios de la caída. Y empieza antes: ya en junio pierde unas 50.000 respecto a mayo, con el fin de las clases, y toca fondo en agosto. En la pública, la caída es casi toda autonómica (−58.154), es decir, profesorado interino y sustituto de las consejerías, y se alarga hasta septiembre, porque las incorporaciones del nuevo curso se escalonan durante el mes; solo se recupera del todo en octubre.</p>
+<div class="dos">
+  <div class="cifra"><b class="m">−125.970</b><span>Afiliaciones que pierde la educación privada y concertada cada verano (−21,5 %), 2022–2025</span></div>
+  <div class="cifra"><b>−60.536</b><span>Afiliaciones que pierde la educación pública cada verano (−10,7 %), 2022–2025</span></div>
+</div>
+<p class="titulo-graf">Afiliación en Educación según el empleador: público o privado (personas)</p>
+<div class="grafico" id="g-pubpriv"></div>
+<p class="nota">Fuente: Seguridad Social, empleo público por actividad CNAE-09 (tabla 14m09) y Régimen General por CNAE a 2 dígitos. Privado = total del Régimen General − empleo público. Franjas: julio y agosto.</p>
+
+<p class="titulo-graf">Variación de junio a agosto en Educación, por año (personas)</p>
+<div class="grafico" id="g-pubpriv-anual"></div>
+<p class="nota">Pasa el ratón para ver también la variación en porcentaje y el peso del empleo público en junio. 2020 refleja el cierre de los centros por la pandemia.</p>
+
+<h3>Los trabajos que siguen el calendario escolar fuera de las aulas son privados</h3>
+<p>En los otros sectores donde las mujeres pierden empleo en verano, el empleo público es casi inexistente: los comedores escolares se encuadran en empresas de restauración colectiva y el ocio infantil y los servicios sociales en entidades privadas. Sanidad, en cambio, es mayoritariamente pública y es la que crece en verano con las sustituciones.</p>
+<div class="tabla-scroll">
+<table class="datos" id="t-pubpriv"></table>
+</div>
+<p class="nota">Media de los veranos 2022–2025 (junio→agosto). «% público»: peso del empleo público sobre el Régimen General de la división en junio.</p>
+<p class="nota-metodo"><b>Límites.</b> La tabla de empleo público no se desglosa por sexo, así que aquí se miden mujeres y hombres juntos (en Educación, dos de cada tres afiliados son mujeres). El funcionariado que ingresó antes de 2011 cotiza a Clases Pasivas y no figura en la afiliación: por eso el peso de la pública crece en la serie (del 36 % en 2014 al 52 % en 2025) a medida que se jubila. Como es personal de carrera, que no se da de baja en verano, eso no altera las caídas estivales.</p>
+</section>
+
 <section id="septiembre">
-<h2><span class="num">5.</span>Septiembre: el espejo</h2>
+<h2><span class="num">6.</span>Septiembre: el espejo</h2>
 <p class="entradilla">De agosto a septiembre el movimiento se invierte casi exactamente.</p>
 <p>Con la vuelta al cole, en el Régimen General las mujeres suben un <b>+0,57 %</b> y los hombres caen un <b>−0,67 %</b> (fin de la campaña turística). La cuota recupera <b>+0,31 puntos</b> en septiembre de los −0,36 perdidos, empujada por Educación (+0,119), Hostelería (+0,108, con la reapertura de los comedores escolares y la retirada del pico turístico masculino) y los servicios auxiliares (+0,078). El resto se recupera en octubre, con la universidad y las extraescolares.</p>
 <p class="titulo-graf">Variación de la cuota de mujeres en verano y en septiembre, por año (pp)</p>
@@ -146,7 +174,7 @@
 </section>
 
 <section id="reforma">
-<h2><span class="num">6.</span>El fijo discontinuo no cierra el hueco: le cambia el nombre</h2>
+<h2><span class="num">7.</span>El fijo discontinuo no cierra el hueco: le cambia el nombre</h2>
 <p class="entradilla">Régimen General por tipo de contrato, antes (2012–2021) y después (2022–2025) de la reforma laboral (RDL 32/2021).</p>
 <div class="respuesta"><b>Respuesta corta: no.</b> El hueco de verano de las mujeres sigue ahí —incluso algo mayor en volumen—, pero lo que antes era un fin de contrato temporal ahora es un pase a inactividad de una fija discontinua.</div>
 <p>Antes de 2022, cada verano salían de alta de media <b>91.712 mujeres fijas discontinuas</b>; desde 2022 son <b>140.972</b>, casi 50.000 más, mientras en los hombres la cifra apenas se mueve (de 17.877 a 18.861). En Educación el trasvase es nítido: en 2012–2019 la caída de verano salía sobre todo de contratos temporales (−67.164, casi todos a tiempo parcial); en 2022–2025 la caída de temporales a tiempo parcial se reduce a la mitad y la de <b>fijas discontinuas casi se triplica, hasta −59.538</b>. En conjunto, la caída relativa de las mujeres asalariadas en verano pasa del −1,19 % (2012–2019) al <b>−1,66 % (2022–2025)</b>; en los hombres, del −0,04 % al −0,30 %. En Hostelería el saldo de verano de las mujeres incluso cambia de signo: de +1,8 % a −1,6 %.</p>
@@ -171,7 +199,7 @@
 </section>
 
 <section id="sepe">
-<h2><span class="num">7.</span>Las que salen de la afiliación aparecen en el SEPE</h2>
+<h2><span class="num">8.</span>Las que salen de la afiliación aparecen en el SEPE</h2>
 <p class="entradilla">Variaciones mensuales de la afiliación y de los demandantes de empleo no parados «con relación laboral».</p>
 <p>Una fija discontinua inactiva no cuenta como afiliada en alta pero puede inscribirse como demandante «con relación laboral» en el SEPE. En cada verano de 2022–2025 la afiliación asalariada femenina cae de media <b>−144.552</b> (−140.972 fijas discontinuas), y a la vez las mujeres demandantes con relación laboral <b>suben +69.297</b> (+73.525 en 2025), para caer de golpe en septiembre. La sincronía es exacta, aunque las magnitudes difieren porque la Seguridad Social mide medias diarias de relaciones laborales y el SEPE personas inscritas a fin de mes: por eso <b>solo se comparan variaciones, nunca niveles</b>.</p>
 <div class="botones" id="b-sepe">
@@ -193,6 +221,7 @@
 <h3>Fuentes oficiales</h3>
 <ul>
   <li><b>Seguridad Social (PXWeb)</b>: afiliados medios mensuales por sexo, comunidad autónoma y régimen; por sección y división CNAE-09 y régimen; Régimen General por tipo de contrato; bajas por causa; afiliados en ERTE. Enero de 2012 a diciembre de 2025 (168 meses).</li>
+  <li><b>Seguridad Social, empleo público</b>: afiliados medios de las administraciones públicas por actividad CNAE-09 a 2 dígitos y ámbito (estatal, autonómico, local), octubre de 2013 a diciembre de 2025 (tabla 14m09). Sin desglose por sexo.</li>
   <li><b>SEPE, Estadística de demandantes de empleo</b>: demandantes no parados con relación laboral, por sexo y sección de actividad, 168 ficheros mensuales.</li>
 </ul>
 <h3>Definiciones y criterios</h3>
@@ -223,8 +252,8 @@
 <p>Fuentes: Tesorería General de la Seguridad Social (estadísticas de afiliación en PXWeb) y Servicio Público de Empleo Estatal (Estadística de demandantes de empleo).</p>
 </footer>
 </main>
-<script src="datos.js?v=20261210c"></script>
-<script src="graficos.js?v=20261210c"></script>
-<script src="app.js?v=20261210c"></script>
+<script src="datos.js?v=20261210d"></script>
+<script src="graficos.js?v=20261210d"></script>
+<script src="app.js?v=20261210d"></script>
 </body>
 </html>

@@ -108,7 +108,19 @@ $$g_M - g_H = \underbrace{\sum_i (m_i - h_i)\,g_i}_{\text{Efecto composición}} 
 
 ---
 
-## 4. Limitaciones metodológicas y advertencias sobre las fuentes
+## 4. ¿La caída de Educación es pública o privada?
+
+Con la tabla de **empleo público por actividad CNAE-09 y ámbito** de la Seguridad Social (`14m09`, octubre 2013 – diciembre 2025, sin desglose por sexo) se separa la división `85. Educación` del Régimen General en **empleo público** y **privado** (= total RG − público; la enseñanza concertada es privada porque el empleador es el titular del centro). Tablas: `output/tablas/p4_publica_privada_*.csv`.
+
+- **Las dos redes tienen un tamaño parecido** en junio de 2022–2025 (564.941 afiliados públicos y 586.661 privados), pero **la privada concentra dos tercios de la caída de verano**: de junio a agosto pierde **−125.970 afiliados (−21,5 %)**, frente a **−60.536 (−10,7 %)** en la pública (32,5 % de la caída). En 2014–2019 el reparto era −113.419 (−22,6 %) privados y −39.534 (−12,8 %) públicos.
+- **Calendario distinto**: la privada empieza a caer en junio (−50.704 de mayo a junio en 2022–2025), toca fondo en agosto y recupera +76.163 en septiembre; la pública cae de junio a septiembre (mínimo en septiembre, −11.685 más de agosto a septiembre) y no se recupera hasta octubre, por la incorporación escalonada del profesorado interino.
+- **La caída pública es autonómica** (−58.154 de los −60.536 en 2022–2025): profesorado interino y sustituto de las consejerías de educación. La local (escuelas infantiles municipales, etc.) apenas aporta −2.102.
+- **Fuera de las aulas, el empleo ligado al curso escolar es privado**: el peso público es del 0,1 % en `56. Comidas y bebidas` (comedores), del 5,0 % en `88. Servicios sociales sin alojamiento` y del 3,6 % en `93. Actividades deportivas y recreativas`; en todas ellas la caída de verano es privada. `86. Actividades sanitarias` (67,6 % público) crece en verano sobre todo en la pública (+51.340), por las sustituciones.
+- **Cautelas**: (1) sin sexo no puede saberse qué parte de la caída femenina es pública; en Educación dos de cada tres afiliados son mujeres. (2) El funcionariado ingresado antes de 2011 cotiza a Clases Pasivas y no figura en la afiliación, por lo que el peso público crece artificialmente en la serie (36,0 % en junio de 2014, 51,9 % en junio de 2025) a medida que se jubila; al ser personal de carrera sin bajas estivales, no altera las variaciones de verano.
+
+---
+
+## 5. Limitaciones metodológicas y advertencias sobre las fuentes
 
 1. **Diferencia de cobertura entre la serie territorial (Dato 1) y las series por CNAE y contrato (Datos 2, 3 y 4)**:
    - En PXWeb, las tablas sectoriales (CNAE-09) y por modalidad de contrato del Régimen General cubren el **Régimen General estricto** (17,34 millones en dic-2025) y **no incluyen** el `S.E. Agrario` (672,4 mil) ni el `S.E. de Empleados de Hogar` (343,0 mil), que sí están integrados en la serie territorial de asalariados (Dato 1: 18,41 millones en dic-2025). Se ha verificado aparte (`output/tablas/p2_aux_regimenes_asalariados_verano.csv`) que `S.E. Empleados de Hogar` apenas varía en verano (−0,50 % mujeres, −2.429 afiliadas) y `S.E. Agrario` cae en ambos sexos (−6,65 % mujeres, −8,18 % hombres).

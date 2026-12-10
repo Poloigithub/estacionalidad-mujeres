@@ -173,6 +173,29 @@ def sepe_sectores() -> list:
     } for _, f in s.iterrows()]
 
 
+def publica_privada() -> dict:
+    m = lee("p4_publica_privada_mensual.csv")
+    e = m[m["cnae_cod"] == "85"].sort_values("fecha")
+    a = lee("p4_publica_privada_verano_anual.csv")
+    a = a[a["cnae_cod"] == "85"].sort_values("ano")
+    md = lee("p4_publica_privada_verano_medias.csv")
+    md = md[md["periodo"] == "2022-2025"]
+    orden = ["85", "56", "88", "93", "86"]
+    md = md.set_index("cnae_cod").loc[[c for c in orden if c in set(md["cnae_cod"])]].reset_index()
+    return {
+        "fechas": list(e["fecha"]),
+        "publico": [r(v, 0) for v in e["publico"]],
+        "privado": [r(v, 0) for v in e["privado"]],
+        "anual": [{"ano": int(f["ano"]), "pub": r(f["d_jun_ago_publico"], 0), "priv": r(f["d_jun_ago_privado"], 0),
+                   "ppub": r(f["pct_jun_ago_publico"]), "ppriv": r(f["pct_jun_ago_privado"]),
+                   "cuota": r(f["pct_publico_jun"], 1)} for _, f in a.iterrows()],
+        "divisiones": [{"cod": f["cnae_cod"], "nombre": f["cnae"], "cuota": r(f["pct_publico_jun"], 1),
+                        "pub": r(f["d_jun_ago_publico"], 0), "ppub": r(f["pct_jun_ago_publico"], 1),
+                        "priv": r(f["d_jun_ago_privado"], 0), "ppriv": r(f["pct_jun_ago_privado"], 1)}
+                       for _, f in md.iterrows()],
+    }
+
+
 def miniatura() -> None:
     """Imagen 1200×630 para compartir el enlace (og:image / twitter:image)."""
     import matplotlib
@@ -249,6 +272,7 @@ def main() -> None:
         "sepeMensual": sepe_mensual(),
         "veranoAnual": verano_anual(),
         "sepeSectores": sepe_sectores(),
+        "publicaPrivada": publica_privada(),
     }
     js = "/* Generado por src/05_web.py — no editar a mano. */\nwindow.DATOS = " + \
         json.dumps(datos, ensure_ascii=False, separators=(",", ":")) + ";\n"
