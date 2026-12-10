@@ -145,7 +145,7 @@
         "stroke-dasharray": s.guiones ? "5 4" : "none", opacity: s.opacidad || 1,
       }, svg);
     });
-    leyenda(cont, o.series.filter((s) => !s.sinLeyenda).map((s) => ({ nombre: s.nombre, color: s.color, linea: true, guiones: s.guiones })));
+    leyenda(cont, o.series.filter((s) => !s.sinLeyenda).map((s) => ({ nombre: s.nombreLeyenda || s.nombre, color: s.color, linea: true, guiones: s.guiones })));
 
     // Interacción: cursor vertical y tooltip con todas las series.
     const cursor = el("line", { x1: 0, x2: 0, y1: m.s, y2: alto - m.inf, class: "cursor", opacity: 0 }, svg);

@@ -35,6 +35,9 @@
     return () => activo && cont.querySelector('button[aria-pressed="true"]').dataset;
   }
 
+  // Cuota de hombres = 100 − cuota de mujeres (los asalariados son mujeres + hombres).
+  const espejo = (v) => (v == null ? null : Math.round((100 - v) * 100) / 100);
+
   /* 1. España */
   let desdeEsp = "2012-01";
   function gEspana() {
@@ -44,10 +47,12 @@
     G.lineas($("#g-espana"), {
       x: s.fechas.slice(i0),
       series: [
-        { nombre: "Cuota mensual", valores: s.series["España"].slice(i0), color: c.m, grosor: 2 },
-        { nombre: "Media móvil 12 meses", valores: s.ma12["España"].slice(i0), color: c.neutro, grosor: 1.6, guiones: true },
+        { nombre: "Mujeres", valores: s.series["España"].slice(i0), color: c.m, grosor: 2 },
+        { nombre: "Hombres", valores: s.series["España"].slice(i0).map(espejo), color: c.h, grosor: 2 },
+        { nombre: "Mujeres, media 12 meses", nombreLeyenda: "Media móvil 12 meses", valores: s.ma12["España"].slice(i0), color: c.neutro, grosor: 1.5, guiones: true },
+        { nombre: "Hombres, media 12 meses", valores: s.ma12["España"].slice(i0).map(espejo), color: c.neutro, grosor: 1.5, guiones: true, sinLeyenda: true },
       ],
-      unidad: " %", alto: 300, etiqueta: "Cuota de mujeres en la afiliación asalariada en España",
+      ref: 50, unidad: " %", alto: 340, etiqueta: "Cuota de mujeres y de hombres en la afiliación asalariada en España",
     });
   }
   interruptor("#b-espana", (d) => { desdeEsp = d.desde; gEspana(); });
@@ -71,10 +76,12 @@
     G.lineas($("#g-ccaa"), {
       x: s.fechas,
       series: [
-        { nombre: sel.value, valores: s.series[sel.value], color: c.m, grosor: 2 },
-        { nombre: "España", valores: s.series["España"], color: c.neutro, grosor: 1.5, guiones: true },
+        { nombre: `${sel.value} · mujeres`, nombreLeyenda: "Mujeres", valores: s.series[sel.value], color: c.m, grosor: 2 },
+        { nombre: `${sel.value} · hombres`, nombreLeyenda: "Hombres", valores: s.series[sel.value].map(espejo), color: c.h, grosor: 2 },
+        { nombre: "España · mujeres", nombreLeyenda: "España (mujeres y hombres)", valores: s.series["España"], color: c.neutro, grosor: 1.4, guiones: true },
+        { nombre: "España · hombres", valores: s.series["España"].map(espejo), color: c.neutro, grosor: 1.4, guiones: true, sinLeyenda: true },
       ],
-      unidad: " %", alto: 280, etiqueta: "Cuota de mujeres: comunidad frente a España",
+      ref: 50, unidad: " %", alto: 340, etiqueta: "Cuota de mujeres: comunidad frente a España",
     });
   }
   sel.addEventListener("change", gCcaa);
